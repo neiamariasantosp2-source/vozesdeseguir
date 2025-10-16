@@ -1,0 +1,263 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vozes de Seguir — Frases de Motivação e Sentimento</title>
+<meta name="description" content="Milhares de frases de motivação, superação, autocuidado e sentimentos. Escolha um estilo e encontre a frase certa."/>
+<style>
+  /* Paleta fosca: roxo, vermelho, rosa, azul (tons dessaturados) */
+  :root{
+    --bg:#0f0f12;
+    --card:#141418;
+    --muted:#a9a6b0;
+    --accent-purple:#6e4a86; /* fosco */
+    --accent-red:#8b3f45; /* fosco */
+    --accent-pink:#b36f86; /* fosco */
+    --accent-blue:#4b6b8a; /* fosco */
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#0b0b0d 0%, #0f1113 100%);color:#eee;}
+  .wrap{max-width:var(--maxw);margin:28px auto;padding:20px;}
+  header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .logo{display:flex;gap:12px;align-items:center}
+  .logo .dot{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-blue));display:flex;align-items:center;justify-content:center;font-weight:700}
+  h1{font-size:20px;margin:0}
+  p.lead{margin:0;color:var(--muted);font-size:13px}
+  .controls{display:flex;gap:8px;align-items:center}
+  input.search{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted);min-width:220px}
+  .btn{padding:9px 12px;border-radius:10px;border:0;background:var(--card);color:#fff;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04)}
+  .moods{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+  .mood{padding:8px 12px;border-radius:999px;background:var(--glass);cursor:pointer;border:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+  .mood.active{color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+  main{display:grid;grid-template-columns:1fr 320px;gap:18px}
+  .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03)}
+  .cards{display:grid;gap:12px}
+  .quote{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.01));display:flex;flex-direction:column;gap:8px}
+  .quote .text{font-size:15px;line-height:1.4;color:#f4f4f7}
+  .quote .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+  .palette{display:flex;gap:8px}
+  .sw{width:28px;height:28px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.5)}
+  .sw.purple{background:var(--accent-purple)}.sw.red{background:var(--accent-red)}.sw.pink{background:var(--accent-pink)}.sw.blue{background:var(--accent-blue)}
+  aside .panel{position:sticky;top:22px}
+  .artist-list{display:flex;flex-direction:column;gap:8px}
+  .artist{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:6px}
+  .tag{font-size:12px;color:var(--muted)}
+  footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+  .controls .small{font-size:13px;color:var(--muted)}
+  @media (max-width:880px){main{grid-template-columns:1fr}aside{order:2}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="dot">VS</div>
+      <div>
+        <h1>Vozes de Seguir</h1>
+        <p class="lead">Frases, refrões (paráfrases) e emoções — encontre a frase que fala por você.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="search" class="search" placeholder="Buscar por palavra, tema ou autor..." />
+      <button id="randomBtn" class="btn">Aleatório</button>
+      <button id="favView" class="btn ghost">Favoritos</button>
+    </div>
+  </header>
+
+  <div class="moods">
+    <button class="mood active" data-mood="all">Todos</button>
+    <button class="mood" data-mood="romantico">Romântico</button>
+    <button class="mood" data-mood="sad">Sad</button>
+    <button class="mood" data-mood="quente">Quente / Vingativo</button>
+    <button class="mood" data-mood="inspirador">Inspirador / Acolhedor</button>
+  </div>
+
+  <main>
+    <section>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div><strong>Frases</strong><div class="tag">clique no coração para favoritar</div></div>
+          <div class="palette" title="Paleta do site — muda com o humor"></div>
+        </div>
+
+        <div id="cards" class="cards"></div>
+
+        <div style="margin-top:12px;display:flex;justify-content:center">
+          <button id="loadMore" class="btn ghost">Carregar mais</button>
+        </div>
+      </div>
+
+      <footer>
+        <small>Design fosco — roxo, vermelho, rosa e azul. Você pode editar / adicionar frases no script.</small>
+      </footer>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h3 style="margin-top:0">Artistas — Refrões (paráfrases)</h3>
+        <p class="tag">Aqui aparecem paráfrases do clima dos refrões. Para letras exatas, cole seus trechos (atenção ao copyright).</p>
+
+        <div id="artists" class="artist-list"></div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0"/>
+
+        <h4 style="margin:0 0 8px 0">Ações</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="exportFavs" class="btn ghost">Exportar Favoritos</button>
+          <button id="clearFavs" class="btn ghost">Limpar Favoritos</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+/*
+  Vozes de Seguir - Single file site
+  - quotes: array inicial com muitas frases
+  - each quote: {id, text, mood, tags, author}
+  - favorites stored in localStorage
+  - filtering, searching, random, load more
+*/
+
+/* ====== Dados iniciais (amostra) ======
+   Você pode expandir este array com quantas frases quiser.
+   Para milhares, considere carregar de um arquivo JSON externo.
+*/
+const quotes = [
+  /* Inspirador / Acolhedor */
+  {id:1, text:"Levante um passo de cada vez — o caminho é feito de pequenos retornos.", mood:"inspirador", tags:["seguir em frente","superação"], author:"Autor anônimo"},
+  {id:2, text:"Cuidar de você não é luxo — é sobrevivência com ternura.", mood:"inspirador", tags:["autocuidado"], author:"Autor anônimo"},
+  {id:3, text:"A força verdadeira vem de quem aprende a se ouvir.", mood:"inspirador", tags:["força","autoconhecimento"], author:"Autor anônimo"},
+  {id:4, text:"Hoje você resiste menos à vida do que ontem — permita o poder do recomeço.", mood:"inspirador", tags:["recomeço"], author:"Autor anônimo"},
+  {id:5, text:"Pequenas vitórias diárias constroem montanhas de coragem.", mood:"inspirador", tags:["vitória"], author:"Autor anônimo"},
+
+  /* Romântico */
+  {id:6, text:"Amar é lembrar dos pequenos gestos no silêncio dos dias.", mood:"romantico", tags:["amor","saudade"], author:"Autor anônimo"},
+  {id:7, text:"Quando o peito apertar, lembre das promessas que ainda te fazem sorrir.", mood:"romantico", tags:["esperança"], author:"Autor anônimo"},
+  {id:8, text:"Nossos encontros são livros que ainda não terminamos de escrever.", mood:"romantico", tags:["destino"], author:"Autor anônimo"},
+  {id:9, text:"Ainda que o tempo leve, a ternura fica guardada como luz.", mood:"romantico", tags:["ternura"], author:"Autor anônimo"},
+  {id:10, text:"A chama pode ser pequena, mas o calor salva as noites frias.", mood:"romantico", tags:["paixão"], author:"Autor anônimo"},
+
+  /* Sad */
+  {id:11, text:"A tristeza é mapa — segui-la com cuidado pode mostrar onde você precisa reaprender.", mood:"sad", tags:["tristeza","reflexão"], author:"Autor anônimo"},
+  {id:12, text:"Chorar não é fraqueza; é o rio que limpa o que impede a flor de nascer.", mood:"sad", tags:["cura"], author:"Autor anônimo"},
+  {id:13, text:"Quando tudo parece cinza, busque a cor nas pequenas rotinas.", mood:"sad", tags:["esperança"], author:"Autor anônimo"},
+  {id:14, text:"A saudade não avisa; só aparece. Deixe-a ser um lembrete de que sentiu.", mood:"sad", tags:["saudade"], author:"Autor anônimo"},
+  {id:15, text:"Sofrer é prova de que você amou com verdade — isso merece respeito.", mood:"sad", tags:["amor","dor"], author:"Autor anônimo"},
+
+  /* Quente / Vingativo */
+  {id:16, text:"Não implore seu valor — mostre-o em silêncio, com escolhas firmes.", mood:"quente", tags:["vingança","orgulho"], author:"Autor anônimo"},
+  {id:17, text:"Transforme a raiva em movimento: mude o que te prende.", mood:"quente", tags:["ação"], author:"Autor anônimo"},
+  {id:18, text:"O fogo que te queima pode se tornar o motor do seu renascer.", mood:"quente", tags:["força"], author:"Autor anônimo"},
+  {id:19, text:"Não é vingança quando você se torna a pessoa que sempre quis ser.", mood:"quente", tags:["crescimento"], author:"Autor anônimo"},
+  {id:20, text:"Deixe que o silêncio seja a maior resposta.", mood:"quente", tags:["silêncio"], author:"Autor anônimo"},
+
+  /* Mais frases variadas para ter corpo (limite nesta amostra) */
+  {id:21, text:"Você merece recomeços sem culpa.", mood:"inspirador", tags:["recomeço"], author:"Autor anônimo"},
+  {id:22, text:"Perder o controle às vezes é o primeiro passo para reencontrar a calma.", mood:"sad", tags:["aceitação"], author:"Autor anônimo"},
+  {id:23, text:"Que a sua coragem tenha a doçura de um abraço.", mood:"romantico", tags:["coragem"], author:"Autor anônimo"},
+  {id:24, text:"A cada pôr do sol, um capítulo que você escreveu mais forte.", mood:"inspirador", tags:["força"], author:"Autor anônimo"},
+  {id:25, text:"Não confunda pressa com progresso — o tempo também ensina.", mood:"inspirador", tags:["paciência"], author:"Autor anônimo"},
+
+  /* 25+ frases aqui — adicione mais conforme quiser */
+  {id:26, text:"Quando partir, que seja com a leveza de quem já se perdoou.", mood:"romantico", tags:["perdão"], author:"Autor anônimo"},
+  {id:27, text:"As lembranças doerão menos quando virarem histórias de aprendizado.", mood:"sad", tags:["curar"], author:"Autor anônimo"},
+  {id:28, text:"Reescreva as regras da sua felicidade.", mood:"inspirador", tags:["vida"], author:"Autor anônimo"},
+  {id:29, text:"Quem te subestimou hoje verá sua calma como triunfo.", mood:"quente", tags:["vingança","triunfo"], author:"Autor anônimo"},
+  {id:30, text:"O amor maduro sabe esperar — e sabe ir embora quando é preciso.", mood:"romantico", tags:["sabedoria"], author:"Autor anônimo"}
+
+  /* Para milhares: carregar a partir de arquivo JSON externo e paginar */
+];
+
+/* ====== Parâfrases sobre refrões de artistas (sem letras) ====== */
+const artistChoruses = [
+  {artist:"Lana Del Rey", text:"Clima: nostalgia dramática, romance trágico e sonho americano quebrado."},
+  {artist:"Justin Bieber", text:"Clima: busca por redenção, amor e vulnerabilidade pessoal."},
+  {artist:"The Weeknd", text:"Clima: desejo noturno, hedonismo e melancolia urbana."},
+  {artist:"Chase Atlantic", text:"Clima: mistura de pop sombrio com sensualidade e rebeldia."},
+  {artist:"BTS", text:"Clima: esperança coletiva, luta por sonhos e força adolescente/adulta."},
+  {artist:"Rihanna", text:"Clima: atitude, sensualidade e independência emocional."}
+];
+
+/* ====== Estado e funções ====== */
+let page = 0;
+const PAGE_SIZE = 8;
+let currentMood = 'all';
+let showingFavorites = false;
+
+const cardsEl = document.getElementById('cards');
+const searchInput = document.getElementById('search');
+const moods = Array.from(document.querySelectorAll('.mood'));
+const paletteEl = document.querySelector('.palette');
+const artistsEl = document.getElementById('artists');
+
+/* Construir paleta visual */
+function buildPalette(){
+  const swp = document.createElement('div'); swp.className='sw purple'; paletteEl.appendChild(swp);
+  const swr = document.createElement('div'); swr.className='sw red'; paletteEl.appendChild(swr);
+  const swk = document.createElement('div'); swk.className='sw pink'; paletteEl.appendChild(swk);
+  const swb = document.createElement('div'); swb.className='sw blue'; paletteEl.appendChild(swb);
+}
+buildPalette();
+
+/* Renderizar artistas (paráfrases) */
+function renderArtists(){
+  artistsEl.innerHTML='';
+  artistChoruses.forEach(a=>{
+    const div = document.createElement('div');
+    div.className='artist';
+    div.innerHTML = `<strong>${a.artist}</strong><div class="tag">${a.text}</div>
+      <div style="margin-top:6px;font-size:13px;color:var(--muted)">
+        <em>Coloque aqui pequenos trechos (se você tiver os direitos) ou deixe como está.</em>
+      </div>`;
+    artistsEl.appendChild(div);
+  });
+}
+renderArtists();
+
+/* Favoritos */
+function getFavs(){
+  try{
+    return JSON.parse(localStorage.getItem('vs_favs')||'[]');
+  }catch(e){return [];}
+}
+function saveFavs(arr){localStorage.setItem('vs_favs', JSON.stringify(arr));}
+
+/* Filtrar e retornar array paginado */
+function filteredQuotes(){
+  let arr = quotes.slice();
+  const q = (searchInput.value||'').trim().toLowerCase();
+  if(currentMood !== 'all'){
+    arr = arr.filter(x=>x.mood === currentMood);
+  }
+  if(q){
+    arr = arr.filter(x =>
+      x.text.toLowerCase().includes(q) ||
+      (x.author||'').toLowerCase().includes(q) ||
+      (x.tags||[]).join(' ').toLowerCase().includes(q)
+    );
+  }
+  if(showingFavorites){
+    const favs = getFavs();
+    arr = arr.filter(x=>favs.includes(x.id));
+  }
+  return arr;
+}
+
+/* Render cartas (pagina) */
+function renderPage(reset=false){
+  if(reset){page=0;cardsEl.innerHTML='';}
+  const arr = filteredQuotes();
+  const start = page*PAGE_SIZE;
+  const chunk = arr.slice(start, start+PAGE_SIZE);
+  chunk.forEach(q=>{
+    const favs = getFavs();
+    const is
+	◦	
